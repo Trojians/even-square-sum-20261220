@@ -31,9 +31,10 @@ def main():
     with open(os.path.join(input_dir, name), "rb") as fh:
         data = fh.read()
     total = 0
+    parse = int  # local binding: up to 500k tokens on the large cases
     for token in data.split():
         if token[-1] & 1 == 0:  # last digit even -> integer even
-            value = int(token)
+            value = parse(token)
             total += value * value
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
     with open(os.path.join(output_dir, out_name), "w") as fh:
